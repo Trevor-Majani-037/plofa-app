@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PLOFA Stats Hub — 26/27 Season</title>
+  <meta name="description" content="Elite football analytics for the PLOFA 26/27 season. League tables, player stats, match reports, comparisons and more." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+  <!-- ── TOP NAV ── -->
+  <header class="topnav" id="topnav">
+    <div class="topnav-inner">
+      <a class="brand" href="#league" id="brand-link">
+        <span class="brand-badge">P</span>
+        <span class="brand-text">PLOFA<em>Hub</em></span>
+      </a>
+
+      <nav class="nav-links" id="nav-links">
+        <a class="nav-link" href="#league" data-page="league" id="nav-league">
+          <svg viewBox="0 0 24 24"><path d="M12 2L3 9l1.5 12h15L21 9z"/></svg>
+          Table
+        </a>
+        <a class="nav-link" href="#matches" data-page="matches" id="nav-matches">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2zm0 0v20M2 12h20"/></svg>
+          Matches
+        </a>
+        <a class="nav-link" href="#players" data-page="players" id="nav-players">
+          <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Players
+        </a>
+        <a class="nav-link" href="#teams" data-page="teams" id="nav-teams">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Teams
+        </a>
+        <a class="nav-link" href="#compare" data-page="compare" id="nav-compare">
+          <svg viewBox="0 0 24 24"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+          Compare
+        </a>
+      </nav>
+
+      <div class="nav-right">
+        <span class="season-badge">26/27</span>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── HERO BANNER (hidden after first load) ── -->
+  <div class="hero-banner" id="hero-banner">
+    <div class="hero-content">
+      <div class="hero-tagline">PLOFA 26/27 Analytics</div>
+      <h1 class="hero-title">Football Intelligence.<br/><span>Opta-Grade Data.</span></h1>
+      <p class="hero-sub">League tables, player stats, match reports, DNA analysis and more — all from the PLOFA simulation engine.</p>
+    </div>
+    <div class="hero-bg-orbs">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+  </div>
+
+  <!-- ── MAIN CONTENT ── -->
+  <main class="main-content" id="main-content">
+    <!-- League Page -->
+    <div class="page" id="page-league"></div>
+    <!-- Matches Page -->
+    <div class="page" id="page-matches"></div>
+    <!-- Match Detail Page -->
+    <div class="page" id="page-match-detail"></div>
+    <!-- Players Page -->
+    <div class="page" id="page-players"></div>
+    <!-- Player Detail Page -->
+    <div class="page" id="page-player-detail"></div>
+    <!-- Teams Page -->
+    <div class="page" id="page-teams"></div>
+    <!-- Team Detail Page -->
+    <div class="page" id="page-team-detail"></div>
+    <!-- Compare Page -->
+    <div class="page" id="page-compare"></div>
+  </main>
+
+  <!-- ── LOADING OVERLAY ── -->
+  <div class="loading-overlay" id="loading-overlay">
+    <div class="loading-spinner">
+      <div class="spinner-ring"></div>
+      <div class="spinner-ring ring-2"></div>
+      <div class="spinner-ring ring-3"></div>
+    </div>
+    <p class="loading-text">Loading PLOFA Data...</p>
+  </div>
+
+  <!-- ── TOAST NOTIFICATIONS ── -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- ── REBUILD STEPS (after each matchday) ── -->
+  <details class="rebuild-steps" id="rebuild-steps">
+    <summary>🛠 After each matchday — rebuild steps</summary>
+    <ol class="rebuild-steps-list">
+      <li>
+        <strong>Run the simulation</strong> — generates new match JSON + xlsx files in
+        <code>plofa_output/&lt;match&gt;/</code>
+      </li>
+      <li>
+        <strong>Build core app data</strong> — in the plofa folder:
+        <pre><code>C:\Users\Trevor Majani\Downloads\plofa_checkpoint6\plofa\.venv\Scripts\python.exe build_app_data.py</code></pre>
+        <span class="rebuild-note">Regenerates <code>data/players.json</code>, <code>data/matches_index.json</code>, <code>data/league_table.json</code>, <code>data/teams.json</code>.</span>
+      </li>
+      <li>
+        <strong>Build player analytics</strong> — in the app root:
+        <pre><code>C:\Users\Trevor Majani\Downloads\plofa_checkpoint6\plofa\.venv\Scripts\python.exe build_player_analytics.py</code></pre>
+        <span class="rebuild-note">Regenerates <code>data/player_analytics.json</code> + per-player files (shot/goal coords from the new xlsx).</span>
+      </li>
+      <li>
+        <strong>Build the pitch background (mplsoccer)</strong> — only needed the first time / if you change pitch styling:
+        <pre><code>C:\Users\Trevor Majani\Downloads\plofa_checkpoint6\plofa\.venv\Scripts\python.exe build_pitch_bg.py</code></pre>
+        <span class="rebuild-note">Writes <code>data/pitch_bg.png</code> (regulation 105×68 pitch used by every event map).</span>
+      </li>
+      <li>
+        <strong>Serve the app</strong> — from the app root:
+        <pre><code>python -m http.server 8080</code></pre>
+        <span class="rebuild-note">Then open <code>http://localhost:8080</code>. Steps 2 &amp; 3 can run in either order.</span>
+      </li>
+    </ol>
+  </details>
+
+  <script src="components/pizza_chart.js"></script>
+  <script src="components/radar.js"></script>
+  <script src="components/rating_badge.js"></script>
+  <script src="components/stat_bar.js"></script>
+  <script src="components/pitch.js"></script>
+  <script src="pages/league.js"></script>
+  <script src="pages/matches.js"></script>
+  <script src="pages/players.js"></script>
+  <script src="pages/teams.js"></script>
+  <script src="pages/compare.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
