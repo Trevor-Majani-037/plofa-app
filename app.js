@@ -214,7 +214,8 @@ window.App = {
       container.innerHTML = this._errorHTML(`Player "${playerName}" not found`);
       return;
     }
-    PlayerDetailPage.render(container, player, this._data.players, (name) => this._loadPlayerAnalytics(name));
+    PlayerDetailPage.render(container, player, this._data.players, playerName,
+      (name) => this._loadPlayerAnalytics(name));
   },
 
   async _renderTeams() {
