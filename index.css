@@ -1553,3 +1553,97 @@ img { max-width: 100%; display: block; }
   background: hsl(150, 28%, 9%);
   box-shadow: var(--shadow-md), inset 0 0 40px rgba(0, 0, 0, 0.35);
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   PLAYER DETAIL — EVENT MAPS (Sofascore-style)
+   ═══════════════════════════════════════════════════════════════════════════ */
+.player-detail-page { display: flex; flex-direction: column; gap: var(--gap-lg); }
+
+.pd-header {
+  display: flex; align-items: center; gap: var(--gap-lg);
+  padding: var(--gap-lg);
+}
+.pd-avatar {
+  width: 72px; height: 72px; border-radius: var(--r-full);
+  background: var(--c-surface-3); color: var(--c-accent);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px; font-weight: 800; flex-shrink: 0;
+  border: 2px solid var(--c-accent-dark);
+}
+.pd-head-info { flex: 1; min-width: 0; }
+.pd-name { font-size: 24px; font-weight: 800; margin: 0 0 4px; }
+.pd-meta { color: var(--t-secondary); font-size: 13px; }
+.pd-badges { display: flex; gap: var(--gap-sm); margin-top: 12px; flex-wrap: wrap; }
+.pd-badge {
+  display: flex; flex-direction: column; align-items: center;
+  background: var(--c-surface-2); border: 1px solid var(--c-border);
+  border-radius: var(--r-md); padding: 8px 12px; min-width: 64px;
+}
+.pd-badge-icon { font-size: 13px; }
+.pd-badge-value { font-size: 15px; font-weight: 700; color: var(--t-primary); }
+.pd-badge-label { font-size: 9px; color: var(--t-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+.pd-rating { text-align: center; }
+.pd-rating-val { font-size: 32px; font-weight: 800; color: var(--c-accent); }
+.pd-rating-label { font-size: 10px; color: var(--t-muted); text-transform: uppercase; }
+
+.emap { padding: var(--gap-lg); overflow: hidden; }
+.emap-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: var(--gap-md); }
+.emap-head h2 { margin: 0; font-size: 17px; font-weight: 700; }
+.emap-sub { font-size: 11px; color: var(--t-muted); }
+
+.emap-tabs { margin-bottom: var(--gap-sm); }
+.emap-tab { text-transform: uppercase; letter-spacing: 0.6px; font-size: 12px; }
+
+.emap-chips {
+  display: flex; gap: var(--gap-xs); overflow-x: auto;
+  scrollbar-width: none; padding: 4px 0 10px;
+}
+.emap-chips::-webkit-scrollbar { display: none; }
+.emap-chip {
+  flex-shrink: 0; padding: 6px 14px; font-size: 12px; font-weight: 600;
+  color: var(--t-secondary); background: var(--c-surface-2);
+  border: 1px solid var(--c-border); border-radius: var(--r-full);
+  cursor: pointer; transition: all var(--tr-fast); white-space: nowrap;
+}
+.emap-chip:hover { color: var(--t-primary); border-color: var(--c-border-light); }
+.emap-chip.active {
+  background: var(--c-accent-glow); color: var(--c-accent);
+  border-color: var(--c-accent); box-shadow: 0 0 10px var(--c-accent-glow);
+}
+
+.emap-canvas-wrap { position: relative; border-radius: var(--r-md); overflow: hidden; }
+.event-map-canvas { display: block; width: 100%; border-radius: var(--r-md); }
+
+.emap-legend {
+  display: flex; gap: var(--gap-md); flex-wrap: wrap;
+  padding: 10px 2px 2px; font-size: 11px; color: var(--t-secondary);
+}
+.emap-legend-item { display: inline-flex; align-items: center; gap: 6px; }
+.emap-legend-dot {
+  width: 10px; height: 10px; border-radius: var(--r-full);
+  display: inline-block; box-shadow: 0 0 6px rgba(0,0,0,0.4);
+}
+
+.emap-stats {
+  margin-top: var(--gap-md); padding-top: var(--gap-md);
+  border-top: 1px solid var(--c-border);
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--gap-sm) var(--gap-lg);
+}
+.emap-stat {
+  display: flex; justify-content: space-between; align-items: baseline;
+  font-size: 13px; padding: 6px 0; border-bottom: 1px dotted var(--c-border);
+}
+.emap-stat-label { color: var(--t-secondary); }
+.emap-stat-value { color: var(--t-primary); font-weight: 700; font-family: var(--font-mono); }
+
+.emap-empty {
+  display: flex; flex-direction: column; align-items: center; gap: var(--gap-sm);
+  padding: var(--gap-2xl); color: var(--t-muted); text-align: center;
+}
+
+@media (max-width: 640px) {
+  .pd-header { flex-direction: column; text-align: center; }
+  .pd-badges { justify-content: center; }
+  .emap-stats { grid-template-columns: 1fr; }
+}

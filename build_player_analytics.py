@@ -337,7 +337,15 @@ def extract_timeline_events(data: dict, match_meta: dict):
     if not tl:
         return {}
     home_team = match_meta.get("home_team", "")
-    out = defaultdict(lambda: {"passes": [], "carries": [], "dribbles": []})
+    out = defaultdict(lambda: {"passes": [], "carries": [], "dribbles": [],
+                               "defensive": []})
+    DEF_KINDS = {
+        "tackle": "tackle", "tackles_won": "tackle",
+        "interception": "interception",
+        "clearance": "clearance",
+        "block": "block", "shot_block": "block",
+        "recovery": "recovery", "ball_recovery": "recovery",
+    }
     for e in tl:
         name = e.get("player")
         team = e.get("team", "")
@@ -400,6 +408,13 @@ def extract_timeline_events(data: dict, match_meta: dict):
                 "matchday": match_meta.get("matchday"),
                 "match": match_meta.get("match_id"),
             })
+        elif kind in DEF_KINDS:
+            rec["defensive"].append({
+                "x": round(x, 1), "y": round(float(y or 34.0), 1),
+                "kind": DEF_KINDS[kind],
+                "matchday": match_meta.get("matchday"),
+                "match": match_meta.get("match_id"),
+            })
     return out
 
 
@@ -451,6 +466,7 @@ def _serialize_player(name, rec):
     touches = rec["touches"][:300]
     carries = rec["carries"][:220]
     dribbles = rec["dribbles"][:80]
+    defensive = rec["defensive"][:160]
 
     def _strip(events, keys):
         return [{k: e[k] for k in keys if k in e} for e in events]
@@ -468,6 +484,7 @@ def _serialize_player(name, rec):
         "touches": _strip(touches, ("x", "y")),
         "carries": _strip(carries, ("sx", "sy", "ex", "ey", "progressive")),
         "dribbles": _strip(dribbles, ("x", "y", "complete")),
+        "defensive": _strip(defensive, ("x", "y", "kind")),
         "agg": agg,
     }
 
@@ -489,7 +506,7 @@ def main():
     players_data = defaultdict(lambda: {
         "team": "", "position": "", "matches": set(),
         "shots": [], "goals": [], "passes": [], "touches": [],
-        "carries": [], "dribbles": [],
+        "carries": [], "dribbles": [], "defensive": [],
         "agg": defaultdict(float),
     })
 
@@ -564,6 +581,7 @@ def main():
             rec["passes"].extend(real.get("passes", []))
             rec["carries"].extend(real.get("carries", []))
             rec["dribbles"].extend(real.get("dribbles", []))
+            rec["defensive"].extend(real.get("defensive", []))
             # Touches: real ball-contact origins (pass/carry starts,
             # dribble sites) + shot & goal locations — this match's real data.
             for t in derive_touches(
